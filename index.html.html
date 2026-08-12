@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neha Lingampally — CS (AI &amp; ML)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E1320;
+    --bg-panel: #151B2C;
+    --bg-panel-2: #1B2236;
+    --ink: #F3F0E6;
+    --ink-dim: #C7CBDA;
+    --muted: #838BA0;
+    --ember: #FF7A3D;
+    --ember-dim: #7A4227;
+    --mint: #6FE7C8;
+    --line: #2A3248;
+    --line-soft: #1E2538;
+    --radius: 3px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--ember); color: var(--bg); }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* -------- NAV -------- */
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(14,19,32,0.86);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 14px;
+    color: var(--mint);
+    letter-spacing: 0.02em;
+  }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .nav-links a{ transition: color .15s ease; }
+  .nav-links a:hover{ color: var(--ember); }
+  .nav-links a:focus-visible, a:focus-visible{
+    outline: 2px solid var(--mint);
+    outline-offset: 3px;
+  }
+
+  /* -------- HERO -------- */
+  header.hero{
+    padding: 96px 0 72px;
+    border-bottom: 1px solid var(--line-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--mint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 8px; height: 8px;
+    background: var(--mint);
+    border-radius: 50%;
+    display:inline-block;
+    box-shadow: 0 0 0 3px rgba(111,231,200,0.15);
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 12ch;
+  }
+  .hero-sub{
+    margin-top: 22px;
+    max-width: 46ch;
+    font-size: 17px;
+    color: var(--ink-dim);
+  }
+  .hero-sub b{ color: var(--ink); font-weight: 600; }
+  .hero-cta{
+    margin-top: 32px;
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    transition: all .15s ease;
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+  }
+  .btn-primary{
+    background: var(--ember);
+    border-color: var(--ember);
+    color: #17110B;
+    font-weight: 500;
+  }
+  .btn-primary:hover{ background: #ff8f5c; border-color:#ff8f5c; }
+  .btn-ghost:hover{ border-color: var(--mint); color: var(--mint); }
+
+  /* signature scan graphic */
+  .scan-wrap{
+    margin-top: 56px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-panel);
+    padding: 18px 20px 20px;
+    max-width: 560px;
+  }
+  .scan-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display:flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    letter-spacing: 0.03em;
+  }
+  .scan-label span:last-child{ color: var(--mint); }
+  #scanCanvas{ display:block; width:100%; height:120px; }
+
+  /* -------- SECTION SHARED -------- */
+  section{ padding: 72px 0; border-bottom: 1px solid var(--line-soft); }
+  .sec-head{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--ember);
+    font-size: 13px;
+  }
+  .sec-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* -------- ABOUT -------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+  }
+  .about-text p{ color: var(--ink-dim); font-size: 15.5px; margin-bottom: 14px; max-width: 56ch; }
+  .fact-list{
+    border-left: 1px solid var(--line);
+    padding-left: 20px;
+  }
+  .fact{ margin-bottom: 18px; }
+  .fact-k{ font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .fact-v{ font-size: 15px; margin-top: 4px; color: var(--ink); }
+
+  /* -------- PROJECTS -------- */
+  .projects{ display:flex; flex-direction: column; gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); }
+  .project{
+    background: var(--bg);
+    padding: 32px;
+    display:grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    transition: background .2s ease;
+  }
+  .project:hover{ background: var(--bg-panel); }
+  .project-idx{ font-family:'IBM Plex Mono', monospace; color: var(--line); font-size: 34px; font-weight: 500; line-height: 1; }
+  .project-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .project-name .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ember);
+    border: 1px solid var(--ember-dim);
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  .project-desc{ color: var(--ink-dim); font-size: 15px; max-width: 62ch; }
+  .stack{
+    margin-top: 14px;
+    display:flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--mint);
+    background: rgba(111,231,200,0.08);
+    border: 1px solid rgba(111,231,200,0.2);
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+
+  /* -------- FOCUS / CP LOG -------- */
+  .log{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13.5px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+  }
+  .log-line{
+    display:flex;
+    gap: 14px;
+    padding: 7px 0;
+    color: var(--ink-dim);
+    border-bottom: 1px dashed var(--line-soft);
+  }
+  .log-line:last-child{ border-bottom: none; }
+  .log-line .lt{ color: var(--muted); min-width: 88px; }
+  .log-line .lv{ color: var(--ink); }
+  .bar-track{ height: 4px; background: var(--line); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .bar-fill{ height: 100%; background: var(--mint); border-radius: 2px; }
+
+  /* -------- CERTS -------- */
+  .certs{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .cert{
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    background: var(--bg-panel);
+  }
+  .cert-name{ font-family:'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .cert-issuer{ font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+
+  /* -------- FOOTER / CONTACT -------- */
+  footer{ padding: 72px 0 56px; }
+  .contact-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+    margin-bottom: 28px;
+  }
+  .contact-links{ display:flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+  .foot-bottom{
+    display:flex;
+    justify-content: space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line-soft);
+    padding-top: 24px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 720px){
+    .wrap{ padding: 0 20px; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .project{ grid-template-columns: 1fr; }
+    .project-idx{ display:none; }
+    .certs{ grid-template-columns: 1fr; }
+    .nav-links{ gap: 16px; font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    #scanCanvas{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">neha.lingampally()</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#focus">Focus</a>
+      <a href="#certs">Certs</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open to SDE internships</div>
+    <h1>Neha Lingampally</h1>
+    <p class="hero-sub">
+      <b>CS (AI &amp; ML) student</b> at Vignan Institute of Technology and Science, Hyderabad.
+      I build things that learn from data and write clean Python to prove it —
+      from a CNN that spots fire in images to a study planner that adapts to how you actually work.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:lingampallyneha0@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/nehalingampally-504178382" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="#projects">See projects</a>
+    </div>
+
+    <div class="scan-wrap">
+      <div class="scan-label"><span>fire_detection.cnn — feature scan</span><span id="scanStatus">running</span></div>
+      <canvas id="scanCanvas" width="1000" height="200"></canvas>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">About</span></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a third-year Computer Science (AI &amp; ML) student, currently applying for software development
+        internships — most recently the SDE I Intern role at Amazon. My work sits between applied ML projects
+        and disciplined algorithmic problem-solving: trees, sliding windows, dynamic programming, done in
+        Python, done minimally.</p>
+        <p>Outside coursework, I've picked up certifications in systems administration and data tooling,
+        and I like taking a project from a rough idea to something that actually runs — including shipping
+        a full interactive site from scratch.</p>
+      </div>
+      <div class="fact-list">
+        <div class="fact"><div class="fact-k">Institution</div><div class="fact-v">Vignan Institute of Technology and Science, Hyderabad</div></div>
+        <div class="fact"><div class="fact-k">Program</div><div class="fact-v">B.Tech, Computer Science (AI &amp; ML)</div></div>
+        <div class="fact"><div class="fact-k">Timeline</div><div class="fact-v">Sept 2023 – May 2027</div></div>
+        <div class="fact"><div class="fact-k">CGPA</div><div class="fact-v">8.7</div></div>
+        <div class="fact"><div class="fact-k">Based in</div><div class="fact-v">Hyderabad, Telangana, India</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Projects</span></div>
+    <div class="projects">
+      <div class="project">
+        <div class="project-idx">01</div>
+        <div>
+          <div class="project-name">StudyPilot <span class="tag">AI</span></div>
+          <div class="project-desc">An AI-powered study planner that builds a revision schedule around your
+          deadlines and pace, then adjusts as you fall behind or pull ahead — instead of a static timetable
+          you have to maintain by hand.</div>
+          <div class="stack"><span class="chip">Python</span><span class="chip">AI Planning</span></div>
+        </div>
+      </div>
+      <div class="project">
+        <div class="project-idx">02</div>
+        <div>
+          <div class="project-name">CNN-Based Fire Detection <span class="tag">Deep Learning</span></div>
+          <div class="project-desc">A convolutional neural network trained to recognize fire in images for
+          early-warning detection — the scanning motion in the panel above is a nod to how a CNN slides
+          its filters across an image, frame by frame.</div>
+          <div class="stack"><span class="chip">Python</span><span class="chip">CNN</span><span class="chip">Computer Vision</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="focus">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Problem-solving focus</span></div>
+    <div class="log">
+      <div class="log-line"><span class="lt">trees</span><span class="lv">BST recovery, LCA, max path sum, small-to-large merging</span></div>
+      <div class="log-line"><span class="lt">windows</span><span class="lv">sliding window &amp; subarray problems — max sum, circular, product-constrained</span></div>
+      <div class="log-line"><span class="lt">dp</span><span class="lv">bitmask DP, constrained optimization (e.g. greenhouse climate control)</span></div>
+      <div class="log-line"><span class="lt">language</span><span class="lv">Python — minimal, correct solutions over clever ones</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width: 82%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Certifications</span></div>
+    <div class="certs">
+      <div class="cert">
+        <div class="cert-name">Certified System Administrator</div>
+        <div class="cert-issuer">ServiceNow — CSA</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">Python Programming</div>
+        <div class="cert-issuer">NPTEL</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">Power BI</div>
+        <div class="cert-issuer">Data visualization &amp; analysis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title">Let's build something.</div>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:lingampallyneha0@gmail.com">lingampallyneha0@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/nehalingampally-504178382" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot-bottom">
+      <span>Neha Lingampally — Hyderabad, IN</span>
+      <span>built solo, shipped fast</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Signature graphic: a sliding-window scan across a feature-map grid,
+// nodding to both the CNN fire-detection project and sliding-window CP practice.
+(function(){
+  var canvas = document.getElementById('scanCanvas');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var cols = 24, rows = 5;
+  var cellVals = [];
+  for(var r=0;r<rows;r++){
+    var row = [];
+    for(var c=0;c<cols;c++){ row.push(Math.random()); }
+    cellVals.push(row);
+  }
+
+  var winW = 4; // window width in cells
+  var pos = 0;
+  var dir = 1;
+
+  function draw(){
+    var W = canvas.width, H = canvas.height;
+    ctx.clearRect(0,0,W,H);
+    var cw = W/cols, ch = H/rows;
+
+    for(var r=0;r<rows;r++){
+      for(var c=0;c<cols;c++){
+        var v = cellVals[r][c];
+        var inWindow = c >= pos && c < pos+winW;
+        var alpha = 0.10 + v*0.16;
+        ctx.fillStyle = 'rgba(111,231,200,' + alpha + ')';
+        ctx.fillRect(c*cw+1, r*ch+1, cw-2, ch-2);
+        if(inWindow){
+          ctx.strokeStyle = 'rgba(255,122,61,0.9)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(c*cw+1.5, r*ch+1.5, cw-3, ch-3);
+        }
+      }
+    }
+  }
+
+  draw();
+  if(reduceMotion) return;
+
+  setInterval(function(){
+    pos += dir;
+    if(pos >= cols-winW){ dir = -1; }
+    if(pos <= 0){ dir = 1; }
+    draw();
+  }, 220);
+})();
+</script>
+
+</body>
+</html>
